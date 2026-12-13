@@ -18,6 +18,15 @@ const STATES: { identifier: ButtonState; title: string }[] = [
 const meta = {
   title: 'Components/Button',
   component: Button,
+  tags: ['autodocs'],
+  parameters: {
+    docs: {
+      description: {
+        component:
+          'Кнопка дизайн-системы: варианты fill, outline и text, размеры s, m, l, иконка перед текстом и состояния default, hover, active, disabled. Цвета и отступы берутся из токенов темы.',
+      },
+    },
+  },
   args: {
     children: 'Кнопка',
     variant: 'fill',
@@ -29,20 +38,31 @@ const meta = {
     variant: {
       control: 'inline-radio',
       options: VARIANTS,
+      description: 'Визуальный вариант кнопки',
     },
     size: {
       control: 'inline-radio',
       options: SIZES,
+      description: 'Размер кнопки',
     },
     disabled: {
       control: 'boolean',
+      description: 'Блокирует взаимодействие и включает состояние disabled',
     },
     state: {
       control: 'select',
       options: [undefined, 'default', 'hover', 'active', 'disabled'],
+      description: 'Принудительное состояние для демонстрации',
     },
     icon: {
       control: false,
+      description: 'Иконка перед текстом',
+    },
+    children: {
+      description: 'Подпись кнопки',
+    },
+    onClick: {
+      description: 'Обработчик клика; вызовы видны во вкладке Actions',
     },
     ref: {
       table: { disable: true },

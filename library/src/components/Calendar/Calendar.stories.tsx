@@ -93,9 +93,42 @@ function InteractiveCalendarPreview({
   )
 }
 
+const CALENDAR_DOCS_DESCRIPTION = [
+  'Календарь дизайн-системы: выбор одной даты, листание месяцев, кнопка «Сегодня», ограничения minDate, maxDate и isDateDisabled, локали ru-RU, en-US, ar-EG и светлая/тёмная темы.',
+  '',
+  'Тема и локаль подключаются провайдерами снаружи. Выбранная дата хранится в состоянии приложения и приходит в onValueChange.',
+  '',
+  '```tsx',
+  "import { useState } from 'react'",
+  "import { Calendar, LocaleContext, ThemeProvider, ruRU } from 'my-ui-course-library'",
+  '',
+  'export function App() {',
+  '  const [date, setDate] = useState<Date | null>(null)',
+  '',
+  '  return (',
+  '    <ThemeProvider theme="light">',
+  '      <LocaleContext value={ruRU}>',
+  '        <div dir={ruRU.dir}>',
+  '          <Calendar value={date} onValueChange={setDate} />',
+  '        </div>',
+  '      </LocaleContext>',
+  '    </ThemeProvider>',
+  '  )',
+  '}',
+  '```',
+].join('\n')
+
 const meta = {
   title: 'Components/Calendar',
   component: Calendar,
+  tags: ['autodocs'],
+  parameters: {
+    docs: {
+      description: {
+        component: CALENDAR_DOCS_DESCRIPTION,
+      },
+    },
+  },
   args: {
     value: null,
     onValueChange: fn(),
@@ -104,18 +137,32 @@ const meta = {
   argTypes: {
     value: {
       control: 'date',
+      description: 'Выбранная дата; null — ничего не выбрано',
+    },
+    onValueChange: {
+      description: 'Колбэк выбора даты; аргумент виден во вкладке Actions',
     },
     minDate: {
       control: 'date',
+      description: 'Минимальная доступная дата',
     },
     maxDate: {
       control: 'date',
+      description: 'Максимальная доступная дата',
     },
     month: {
       control: false,
+      description: 'Отображаемый месяц в контролируемом режиме',
+    },
+    onMonthChange: {
+      description: 'Колбэк смены отображаемого месяца',
     },
     isDateDisabled: {
       control: false,
+      description: 'Функция блокировки отдельной даты',
+    },
+    autoFocus: {
+      description: 'Передаёт фокус календарю при монтировании',
     },
   },
   render: (args) => <InteractiveCalendarPreview {...args} />,
