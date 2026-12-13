@@ -1,6 +1,22 @@
 import { useState } from 'react'
-import { Button, ThemeContext, ThemeProvider } from 'my-ui-course-library'
-import type { ButtonSize, ButtonState, ButtonVariant, ThemeMode } from 'my-ui-course-library'
+import {
+  Button,
+  Calendar,
+  CalendarIcon,
+  LocaleContext,
+  ThemeContext,
+  ThemeProvider,
+  arEG,
+  enUS,
+  ruRU,
+} from 'my-ui-course-library'
+import type {
+  ButtonSize,
+  ButtonState,
+  ButtonVariant,
+  Locale,
+  ThemeMode,
+} from 'my-ui-course-library'
 import './App.css'
 
 const VARIANTS: ButtonVariant[] = ['fill', 'outline', 'text']
@@ -14,19 +30,27 @@ const STATES: { id: ButtonState; title: string }[] = [
   { id: 'disabled', title: 'disabled' },
 ]
 
-function CalendarIcon() {
-  return (
-    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-      <rect x="2" y="3" width="12" height="11" rx="2.5" stroke="currentColor" strokeWidth="1.5" />
-      <path d="M2 6.5H14" stroke="currentColor" strokeWidth="1.5" />
-      <path d="M5.5 1V5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-      <path d="M10.5 1V5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-    </svg>
-  )
+const LOCALES: { id: string; title: string; locale: Locale }[] = [
+  { id: 'ru', title: 'ru-RU', locale: ruRU },
+  { id: 'en', title: 'en-US', locale: enUS },
+  { id: 'ar', title: 'ar-EG', locale: arEG },
+]
+
+function shiftDays(date: Date, days: number): Date {
+  return new Date(date.getFullYear(), date.getMonth(), date.getDate() + days)
 }
+
+const NOW = new Date()
+const DEMO_TODAY = new Date(NOW.getFullYear(), NOW.getMonth(), NOW.getDate())
+const MIN_DATE = shiftDays(DEMO_TODAY, -5)
+const MAX_DATE = shiftDays(DEMO_TODAY, 25)
 
 function App() {
   const [theme, setTheme] = useState<ThemeMode>('light')
+  const [localeId, setLocaleId] = useState('ru')
+  const [date, setDate] = useState<Date | null>(null)
+
+  const locale = LOCALES.find((item) => item.id === localeId)?.locale ?? ruRU
 
   return (
     <ThemeProvider theme={theme}>
@@ -88,6 +112,35 @@ function App() {
               </tbody>
             ))}
           </table>
+        </div>
+
+        <div className="card">
+          <div className="calendarExample">
+            <div className="themeRow">
+              {LOCALES.map(({ id, title }) => (
+                <Button
+                  key={id}
+                  size="s"
+                  variant={localeId === id ? 'fill' : 'outline'}
+                  onClick={() => setLocaleId(id)}
+                >
+                  {title}
+                </Button>
+              ))}
+            </div>
+
+            <LocaleContext value={locale}>
+              <div dir={locale.dir}>
+                <Calendar
+                  value={date}
+                  onValueChange={setDate}
+                  minDate={MIN_DATE}
+                  maxDate={MAX_DATE}
+                  isDateDisabled={(day) => day.getDay() === 1}
+                />
+              </div>
+            </LocaleContext>
+          </div>
         </div>
 
         <div className="card">

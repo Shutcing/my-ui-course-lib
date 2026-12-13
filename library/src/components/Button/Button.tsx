@@ -9,12 +9,14 @@ export function Button({
   className,
   icon,
   children,
+  ref,
   ...rest
 }: ButtonProps) {
   const view: ButtonState | undefined = state ?? (disabled ? 'disabled' : undefined)
 
   return (
     <button
+      ref={ref}
       type="button"
       data-variant={variant}
       data-size={size}

@@ -1,4 +1,8 @@
 export { Button } from './components/Button/Button'
+export { Calendar } from './components/Calendar/Calendar'
+export type { CalendarProps } from './components/Calendar/Calendar.types'
+export { CalendarIcon, ChevronIcon } from './icons'
+export type { ChevronIconProps } from './icons'
 export type {
   ButtonProps,
   ButtonSize,

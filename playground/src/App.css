@@ -28,6 +28,13 @@
   gap: 16px;
 }
 
+.calendarExample {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
 .themeRow {
   display: flex;
   flex-wrap: wrap;
