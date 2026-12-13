@@ -8,11 +8,14 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
-    "./style.css": "./dist/style.css"
+    "./my-ui-library.css": "./dist/my-ui-library.css"
   },
   "files": ["dist"],
   "scripts": {
     "build": "vite build && tsc"
+  },
+  "dependencies": {
+    "@vanilla-extract/dynamic": "^2.1.5"
   },
   "peerDependencies": {
     "react": "^19.0.0",
