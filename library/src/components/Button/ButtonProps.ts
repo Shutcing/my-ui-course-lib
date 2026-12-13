@@ -1,4 +1,4 @@
-import type { ButtonHTMLAttributes } from 'react'
+import type { ButtonHTMLAttributes, ReactNode, Ref } from 'react'
 
 export type ButtonVariant = 'fill' | 'outline' | 'text'
 
@@ -10,4 +10,6 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: ButtonVariant
   size?: ButtonSize
   state?: ButtonState
+  icon?: ReactNode
+  ref?: Ref<HTMLButtonElement>
 }
