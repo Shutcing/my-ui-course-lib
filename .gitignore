@@ -4,6 +4,7 @@ node_modules/
 # Сборка
 dist/
 dist-ssr/
+storybook-static/
 *.tsbuildinfo
 
 # Кэши и отчёты

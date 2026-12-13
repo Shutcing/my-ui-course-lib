@@ -1,19 +1,4 @@
-.page {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 24px;
-  min-height: 100vh;
-  padding: 64px 24px;
-  background: #f5f5f5;
-}
-
-.themeSwitch {
-  display: flex;
-  gap: 8px;
-}
-
-.card {
+.buttonStoryCard {
   box-sizing: border-box;
   width: 890px;
   max-width: 100%;
@@ -22,37 +7,20 @@
   box-shadow: 0 8px 24px -8px #0f12171a;
 }
 
-.themeExamples {
+.buttonStoryStack {
   display: flex;
   flex-direction: column;
   gap: 16px;
 }
 
-.calendarExample {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 16px;
-}
-
-.calendarHint {
-  margin: 0;
-  font-size: 12px;
-  color: #8e8e93;
-}
-
-[data-theme='dark'] .calendarHint {
-  color: #71717a;
-}
-
-.themeRow {
+.buttonStoryRow {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 12px;
 }
 
-.sheet {
+.buttonStorySheet {
   width: 100%;
   table-layout: fixed;
   border: 1px solid #dde0e5;
@@ -60,20 +28,20 @@
   border-spacing: 0;
 }
 
-.colVariant {
+.buttonStoryColumnVariant {
   width: 104px;
 }
 
-.colSize {
+.buttonStoryColumnSize {
   width: 64px;
 }
 
-.colState {
+.buttonStoryColumnState {
   width: 168px;
 }
 
-.sheet th,
-.sheet td {
+.buttonStorySheet th,
+.buttonStorySheet td {
   box-sizing: border-box;
   padding: 0;
   border-right: 1px solid #e6e8ec;
@@ -85,58 +53,54 @@
   color: #25262b;
 }
 
-.sheet th:last-child,
-.sheet td:last-child {
+.buttonStorySheet th:last-child,
+.buttonStorySheet td:last-child {
   border-right: 0;
 }
 
-.sheet thead th {
+.buttonStorySheet thead th {
   height: 44px;
   font-size: 12px;
-  color: #686b73;
+  color: #52525b;
 }
 
-.sheet tbody td {
+.buttonStorySheet tbody td {
   height: 72px;
 }
 
-.sheet tbody th {
+.buttonStorySheet tbody th {
   font-size: 13px;
 }
 
-.sheet .size {
+.buttonStorySizeCell {
   font-size: 13px;
   font-weight: 400;
-  color: #686b73;
+  color: #52525b;
 }
 
-.sheet tbody:last-of-type tr:last-child > * {
+.buttonStorySheet tbody:last-of-type tr:last-child > * {
   border-bottom: 0;
 }
 
-[data-theme='dark'] .page {
-  background: #09090b;
-}
-
-[data-theme='dark'] .card {
+[data-theme='dark'] .buttonStoryCard {
   background: #18181b;
   box-shadow: 0 8px 24px -8px #00000080;
 }
 
-[data-theme='dark'] .sheet {
+[data-theme='dark'] .buttonStorySheet {
   border-color: #3f3f46;
 }
 
-[data-theme='dark'] .sheet th,
-[data-theme='dark'] .sheet td {
+[data-theme='dark'] .buttonStorySheet th,
+[data-theme='dark'] .buttonStorySheet td {
   border-color: #27272a;
   color: #fafafa;
 }
 
-[data-theme='dark'] .sheet thead th {
+[data-theme='dark'] .buttonStorySheet thead th {
   color: #a1a1aa;
 }
 
-[data-theme='dark'] .sheet .size {
+[data-theme='dark'] .buttonStorySizeCell {
   color: #a1a1aa;
 }
