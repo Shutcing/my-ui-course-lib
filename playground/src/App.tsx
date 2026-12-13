@@ -1,5 +1,5 @@
-import { Button } from './components/Button/Button'
-import type { ButtonSize, ButtonState, ButtonVariant } from './components/Button/ButtonProps'
+import { Button, ThemeContext } from 'my-ui-course-library'
+import type { ButtonSize, ButtonState, ButtonVariant } from 'my-ui-course-library'
 import './App.css'
 
 const VARIANTS: ButtonVariant[] = ['fill', 'outline', 'text']
@@ -56,6 +56,46 @@ function App() {
             </tbody>
           ))}
         </table>
+      </div>
+
+      <div className="card">
+        <div className="themeExamples">
+          <div className="themeRow">
+            <Button size="s">Обычная кнопка (S)</Button>
+
+            <ThemeContext
+              tokens={{
+                buttonSmallPaddingX: '32px',
+              }}
+            >
+              <Button size="s">Увеличенный paddingX (S)</Button>
+            </ThemeContext>
+          </div>
+
+          <ThemeContext
+            tokens={{
+              buttonBorderRadius: '999px',
+              buttonFillBackground: '#2563eb',
+              buttonFillBackgroundHover: '#1d4ed8',
+              buttonFillBackgroundActive: '#1e40af',
+              buttonOutlineColor: '#2563eb',
+              buttonOutlineBackgroundHover: '#eff6ff',
+              buttonOutlineBackgroundActive: '#dbeafe',
+              buttonTextColor: '#2563eb',
+              buttonTextBackgroundHover: '#eff6ff',
+              buttonTextBackgroundActive: '#dbeafe',
+            }}
+          >
+            <div className="themeRow">
+              <Button variant="fill">Brand Fill</Button>
+              <Button variant="outline">Brand Outline</Button>
+              <Button variant="text">Brand Text</Button>
+              <Button variant="fill" disabled>
+                Brand Disabled
+              </Button>
+            </div>
+          </ThemeContext>
+        </div>
       </div>
     </main>
   )

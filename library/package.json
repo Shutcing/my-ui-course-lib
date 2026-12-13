@@ -1,0 +1,24 @@
+{
+  "name": "my-ui-course-library",
+  "version": "0.0.0",
+  "type": "module",
+  "sideEffects": ["**/*.css"],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./my-ui-library.css": "./dist/my-ui-library.css"
+  },
+  "files": ["dist"],
+  "scripts": {
+    "build": "vite build && tsc"
+  },
+  "dependencies": {
+    "@vanilla-extract/dynamic": "^2.1.5"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  }
+}

@@ -1,23 +1,23 @@
 {
-  "name": "my-ui-course-lib",
+  "name": "my-ui-course",
   "private": true,
   "version": "0.0.0",
   "type": "module",
+  "workspaces": ["library", "playground"],
   "scripts": {
-    "dev": "vite",
-    "build": "tsc -b && vite build",
-    "lint": "oxlint",
-    "preview": "vite preview"
-  },
-  "dependencies": {
-    "@fontsource-variable/inter": "^5.3.0",
-    "react": "^19.2.8",
-    "react-dom": "^19.2.8"
+    "dev": "npm run dev --workspace=playground",
+    "preview": "npm run preview --workspace=playground",
+    "build": "npm run build --workspace=library && npm run build --workspace=playground",
+    "build:library": "npm run build --workspace=library",
+    "build:playground": "npm run build --workspace=playground",
+    "lint": "oxlint library playground"
   },
   "devDependencies": {
     "@types/node": "^24.13.3",
     "@types/react": "^19.2.18",
     "@types/react-dom": "^19.2.7",
+    "@vanilla-extract/css": "^1.21.3",
+    "@vanilla-extract/vite-plugin": "^5.2.6",
     "@vitejs/plugin-react": "^6.1.1",
     "oxlint": "^1.81.0",
     "typescript": "~6.0.2",

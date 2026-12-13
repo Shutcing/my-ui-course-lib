@@ -1,5 +1,5 @@
+import { buttonBase, buttonSizes, buttonVariants } from './Button.css'
 import type { ButtonProps, ButtonState } from './ButtonProps'
-import styles from './Button.module.css'
 
 export function Button({
   variant = 'fill',
@@ -19,7 +19,9 @@ export function Button({
       data-size={size}
       data-state={view}
       disabled={disabled || view === 'disabled'}
-      className={[styles.button, className].filter(Boolean).join(' ')}
+      className={[buttonBase, buttonVariants[variant], buttonSizes[size], className]
+        .filter(Boolean)
+        .join(' ')}
       {...rest}
     >
       {children}

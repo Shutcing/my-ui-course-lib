@@ -1,0 +1,18 @@
+export const defaultButtonTokens = {
+  buttonFillColor: '#ffffff',
+  buttonFillBackground: '#17171b',
+  buttonFillBackgroundHover: '#2d2d33',
+  buttonFillBackgroundActive: '#050506',
+  buttonOutlineColor: '#17171b',
+  buttonOutlineBackground: 'transparent',
+  buttonOutlineBackgroundHover: '#f4f4f5',
+  buttonOutlineBackgroundActive: '#e7e7ea',
+  buttonTextColor: '#17171b',
+  buttonTextBackground: 'transparent',
+  buttonTextBackgroundHover: '#f4f4f5',
+  buttonTextBackgroundActive: '#e7e7ea',
+  buttonBorderRadius: '10px',
+  buttonSmallPaddingX: '16px',
+  buttonMediumPaddingX: '20px',
+  buttonLargePaddingX: '24px',
+} satisfies Record<string, string>
