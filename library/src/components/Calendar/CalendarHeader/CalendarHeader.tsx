@@ -17,6 +17,8 @@ export interface CalendarHeaderProps {
 
 const headerButtonTokens = {
   buttonBorderRadius: themeVariables.calendarCellRadius,
+  buttonOutlineColor: themeVariables.calendarControlBorder,
+  buttonOutlineBackground: themeVariables.calendarControlBg,
   buttonIconPaddingStart: '0px',
   buttonIconPaddingEnd: '0px',
 }

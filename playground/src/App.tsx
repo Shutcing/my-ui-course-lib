@@ -45,9 +45,18 @@ const DEMO_TODAY = new Date(NOW.getFullYear(), NOW.getMonth(), NOW.getDate())
 const MIN_DATE = shiftDays(DEMO_TODAY, -5)
 const MAX_DATE = shiftDays(DEMO_TODAY, 25)
 
+function formatShortDate(date: Date, locale: string): string {
+  return new Intl.DateTimeFormat(locale, {
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric',
+  }).format(date)
+}
+
 function App() {
   const [theme, setTheme] = useState<ThemeMode>('light')
   const [localeId, setLocaleId] = useState('ru')
+  const [constrained, setConstrained] = useState(false)
   const [date, setDate] = useState<Date | null>(null)
 
   const locale = LOCALES.find((item) => item.id === localeId)?.locale ?? ruRU
@@ -127,6 +136,14 @@ function App() {
                   {title}
                 </Button>
               ))}
+
+              <Button
+                size="s"
+                variant={constrained ? 'fill' : 'outline'}
+                onClick={() => setConstrained((value) => !value)}
+              >
+                Constraints: {constrained ? 'on' : 'off'}
+              </Button>
             </div>
 
             <LocaleContext value={locale}>
@@ -134,12 +151,20 @@ function App() {
                 <Calendar
                   value={date}
                   onValueChange={setDate}
-                  minDate={MIN_DATE}
-                  maxDate={MAX_DATE}
-                  isDateDisabled={(day) => day.getDay() === 1}
+                  minDate={constrained ? MIN_DATE : undefined}
+                  maxDate={constrained ? MAX_DATE : undefined}
+                  isDateDisabled={
+                    constrained ? (day) => day.getDay() === 1 : undefined
+                  }
                 />
               </div>
             </LocaleContext>
+
+            <p className="calendarHint">
+              {constrained
+                ? `${formatShortDate(MIN_DATE, locale.locale)} — ${formatShortDate(MAX_DATE, locale.locale)} · Mon — disabled`
+                : 'No min/max · all days available'}
+            </p>
           </div>
         </div>
 

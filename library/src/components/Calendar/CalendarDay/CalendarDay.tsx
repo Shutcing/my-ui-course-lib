@@ -49,7 +49,7 @@ export function CalendarDay({
         onFocus={() => onFocus(date)}
       >
         <span className={dayNumber}>{formatDayNumber(date.getDate(), locale.locale)}</span>
-        {isToday && !isDisabled ? <span className={todayDot} /> : null}
+        <span className={todayDot} data-visible={isToday && !isDisabled} />
       </Button>
     </div>
   )

@@ -35,6 +35,16 @@
   gap: 16px;
 }
 
+.calendarHint {
+  margin: 0;
+  font-size: 12px;
+  color: #8e8e93;
+}
+
+[data-theme='dark'] .calendarHint {
+  color: #71717a;
+}
+
 .themeRow {
   display: flex;
   flex-wrap: wrap;

@@ -3,10 +3,13 @@ export interface ChevronIconProps {
 }
 
 export function ChevronIcon({ direction }: ChevronIconProps) {
-  const path = direction === 'left' ? 'M6.5 1L1.5 6L6.5 11' : 'M1.5 1L6.5 6L1.5 11'
+  const path =
+    direction === 'left'
+      ? 'M8.75 0.75L0.75 6.75L8.75 12.75'
+      : 'M0.75 0.75L8.75 6.75L0.75 12.75'
 
   return (
-    <svg width="8" height="12" viewBox="0 0 8 12" fill="none" aria-hidden="true">
+    <svg width="9.5" height="13.5" viewBox="0 0 9.5 13.5" fill="none" aria-hidden="true">
       <path
         d={path}
         stroke="currentColor"

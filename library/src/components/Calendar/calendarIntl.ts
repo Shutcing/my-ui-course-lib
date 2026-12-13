@@ -24,7 +24,7 @@ function getFooterFormatter(locale: string): Intl.DateTimeFormat {
   if (!formatter) {
     formatter = new Intl.DateTimeFormat(locale, {
       day: 'numeric',
-      month: 'long',
+      month: locale.toLowerCase().startsWith('en') ? 'short' : 'long',
       year: 'numeric',
     })
     footerFormatters.set(locale, formatter)

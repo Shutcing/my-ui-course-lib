@@ -8,7 +8,7 @@ export const root = style({
   boxSizing: 'border-box',
   width: 'fit-content',
   padding: themeVariables.calendarPadding,
-  border: `1px solid ${themeVariables.calendarBorder}`,
+  border: `${themeVariables.calendarBorderWidth} solid ${themeVariables.calendarBorder}`,
   borderRadius: themeVariables.calendarRadius,
   background: themeVariables.calendarBg,
   color: themeVariables.calendarDayColor,
@@ -27,6 +27,7 @@ export const headerButton = style({
     '&&': {
       width: themeVariables.calendarCellSize,
       height: themeVariables.calendarCellSize,
+      boxShadow: 'none',
     },
   },
 })
@@ -35,7 +36,7 @@ export const monthTitle = style({
   margin: 0,
   fontSize: themeVariables.calendarMonthFontSize,
   fontWeight: 600,
-  lineHeight: '18px',
+  lineHeight: themeVariables.calendarMonthLineHeight,
   color: themeVariables.calendarMonthColor,
 })
 
@@ -59,7 +60,7 @@ export const weekdays = style({
   display: 'grid',
   gridTemplateColumns: `repeat(7, ${themeVariables.calendarCellSize})`,
   height: themeVariables.calendarWeekdayHeight,
-  marginBottom: `calc(${themeVariables.calendarGap} - ${themeVariables.calendarWeeksGap})`,
+  marginBlockEnd: `calc(${themeVariables.calendarGap} - ${themeVariables.calendarWeeksGap})`,
 })
 
 export const weekday = style({
@@ -68,7 +69,7 @@ export const weekday = style({
   justifyContent: 'center',
   fontSize: themeVariables.calendarWeekdayFontSize,
   fontWeight: 500,
-  lineHeight: '13px',
+  lineHeight: themeVariables.calendarWeekdayLineHeight,
   color: themeVariables.calendarWeekdayColor,
 })
 
@@ -91,6 +92,8 @@ export const dayButton = style({
   selectors: {
     '&&': {
       flexDirection: 'column',
+      justifyContent: 'center',
+      alignItems: 'center',
       gap: themeVariables.calendarTodayDotGap,
       width: themeVariables.calendarCellSize,
       height: themeVariables.calendarCellSize,
@@ -98,7 +101,7 @@ export const dayButton = style({
       boxShadow: 'none',
       fontSize: themeVariables.calendarDayFontSize,
       fontWeight: 400,
-      lineHeight: '17px',
+      lineHeight: themeVariables.calendarDayLineHeight,
     },
     '&&[data-weekend="true"]:not([data-selected="true"])': {
       color: themeVariables.calendarWeekendColor,
@@ -118,8 +121,12 @@ export const dayButton = style({
     '&&[data-selected="true"]': {
       fontWeight: 600,
     },
+    '&&[aria-current="date"]:not([data-selected="true"]):not([data-disabled="true"])': {
+      color: themeVariables.calendarDayColor,
+      fontWeight: 600,
+    },
     '&&:focus-visible': {
-      outline: `2px solid ${themeVariables.calendarFocusRing}`,
+      outline: `${themeVariables.calendarFocusRingWidth} solid ${themeVariables.calendarFocusRing}`,
       outlineOffset: 0,
     },
   },
@@ -134,15 +141,19 @@ export const todayDot = style({
   height: themeVariables.calendarTodayDotSize,
   borderRadius: '50%',
   background: themeVariables.calendarTodayDot,
+  visibility: 'hidden',
   selectors: {
-    [`${dayButton}[data-selected="true"] &`]: {
+    '&[data-visible="true"]': {
+      visibility: 'visible',
+    },
+    [`${dayButton}[data-selected="true"] &[data-visible="true"]`]: {
       background: themeVariables.calendarTodaySelectedDot,
     },
   },
 })
 
 export const divider = style({
-  height: '1px',
+  height: themeVariables.calendarBorderWidth,
   background: themeVariables.calendarBorder,
 })
 
@@ -150,13 +161,12 @@ export const footer = style({
   display: 'flex',
   alignItems: 'center',
   justifyContent: 'space-between',
-  gap: themeVariables.calendarGap,
   height: themeVariables.calendarHeaderHeight,
 })
 
 export const footerDate = style({
   fontSize: themeVariables.calendarFooterFontSize,
-  lineHeight: '16px',
+  lineHeight: themeVariables.calendarFooterLineHeight,
   color: themeVariables.calendarFooterColor,
   whiteSpace: 'nowrap',
 })
