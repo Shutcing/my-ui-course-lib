@@ -1,5 +1,5 @@
-import { Button } from './components/Button/Button'
-import type { ButtonSize, ButtonState, ButtonVariant } from './components/Button/ButtonProps'
+import { Button } from 'my-ui-course-library'
+import type { ButtonSize, ButtonState, ButtonVariant } from 'my-ui-course-library'
 import './App.css'
 
 const VARIANTS: ButtonVariant[] = ['fill', 'outline', 'text']
