@@ -8,6 +8,11 @@
   background: #f5f5f5;
 }
 
+.themeSwitch {
+  display: flex;
+  gap: 8px;
+}
+
 .card {
   box-sizing: border-box;
   width: 890px;
@@ -90,4 +95,31 @@
 
 .sheet tbody:last-of-type tr:last-child > * {
   border-bottom: 0;
+}
+
+[data-theme='dark'] .page {
+  background: #09090b;
+}
+
+[data-theme='dark'] .card {
+  background: #18181b;
+  box-shadow: 0 8px 24px -8px #00000080;
+}
+
+[data-theme='dark'] .sheet {
+  border-color: #3f3f46;
+}
+
+[data-theme='dark'] .sheet th,
+[data-theme='dark'] .sheet td {
+  border-color: #27272a;
+  color: #fafafa;
+}
+
+[data-theme='dark'] .sheet thead th {
+  color: #a1a1aa;
+}
+
+[data-theme='dark'] .sheet .size {
+  color: #a1a1aa;
 }

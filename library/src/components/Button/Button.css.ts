@@ -102,7 +102,18 @@ export const buttonBase = style({
       opacity: 0.4,
       cursor: 'not-allowed',
     },
+    '&[data-icon]': {
+      paddingInlineStart: themeVariables.buttonIconPaddingStart,
+      paddingInlineEnd: themeVariables.buttonIconPaddingEnd,
+    },
   },
+})
+
+export const buttonIcon = style({
+  display: 'inline-flex',
+  flexShrink: 0,
+  alignItems: 'center',
+  justifyContent: 'center',
 })
 
 export const buttonVariants = styleVariants({
@@ -133,19 +144,16 @@ export const buttonVariants = styleVariants({
 export const buttonSizes = styleVariants({
   s: {
     height: '36px',
-    minWidth: '140px',
     paddingInline: themeVariables.buttonSmallPaddingX,
     fontSize: '14px',
   },
   m: {
     height: '44px',
-    minWidth: '140px',
     paddingInline: themeVariables.buttonMediumPaddingX,
     fontSize: '15px',
   },
   l: {
     height: '52px',
-    minWidth: '150px',
     paddingInline: themeVariables.buttonLargePaddingX,
     fontSize: '16px',
   },

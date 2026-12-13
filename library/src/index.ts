@@ -5,9 +5,20 @@ export type {
   ButtonState,
   ButtonVariant,
 } from './components/Button/ButtonProps'
-export { ThemeContext, defaultThemeClass, themeVariables, useThemeTokens } from './theme'
+export { LocaleContext, arEG, enUS, ruRU, useLocale } from './locale'
+export type { Locale } from './locale'
+export {
+  ThemeContext,
+  ThemeProvider,
+  defaultThemeClass,
+  themeVariables,
+  useThemeMode,
+  useThemeTokens,
+} from './theme'
 export type {
   ThemeContextProps,
+  ThemeMode,
+  ThemeProviderProps,
   ThemeTokenName,
   ThemeTokenOverrides,
   ThemeTokens,

@@ -1,4 +1,4 @@
-import { buttonBase, buttonSizes, buttonVariants } from './Button.css'
+import { buttonBase, buttonIcon, buttonSizes, buttonVariants } from './Button.css'
 import type { ButtonProps, ButtonState } from './ButtonProps'
 
 export function Button({
@@ -7,6 +7,7 @@ export function Button({
   state,
   disabled = false,
   className,
+  icon,
   children,
   ...rest
 }: ButtonProps) {
@@ -18,12 +19,18 @@ export function Button({
       data-variant={variant}
       data-size={size}
       data-state={view}
+      data-icon={icon ? '' : undefined}
       disabled={disabled || view === 'disabled'}
       className={[buttonBase, buttonVariants[variant], buttonSizes[size], className]
         .filter(Boolean)
         .join(' ')}
       {...rest}
     >
+      {icon ? (
+        <span className={buttonIcon} aria-hidden="true">
+          {icon}
+        </span>
+      ) : null}
       {children}
     </button>
   )

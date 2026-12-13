@@ -15,4 +15,27 @@ export const defaultButtonTokens = {
   buttonSmallPaddingX: '16px',
   buttonMediumPaddingX: '20px',
   buttonLargePaddingX: '24px',
+  buttonIconPaddingStart: '12px',
+  buttonIconPaddingEnd: '16px',
+} satisfies Record<string, string>
+
+export const darkButtonTokens = {
+  buttonFillColor: '#18181b',
+  buttonFillBackground: '#fafafa',
+  buttonFillBackgroundHover: '#e4e4e7',
+  buttonFillBackgroundActive: '#d4d4d8',
+  buttonOutlineColor: '#fafafa',
+  buttonOutlineBackground: 'transparent',
+  buttonOutlineBackgroundHover: '#27272a',
+  buttonOutlineBackgroundActive: '#3f3f46',
+  buttonTextColor: '#fafafa',
+  buttonTextBackground: 'transparent',
+  buttonTextBackgroundHover: '#27272a',
+  buttonTextBackgroundActive: '#3f3f46',
+  buttonBorderRadius: '10px',
+  buttonSmallPaddingX: '16px',
+  buttonMediumPaddingX: '20px',
+  buttonLargePaddingX: '24px',
+  buttonIconPaddingStart: '12px',
+  buttonIconPaddingEnd: '16px',
 } satisfies Record<string, string>
