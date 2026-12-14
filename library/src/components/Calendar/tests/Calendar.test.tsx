@@ -1,9 +1,9 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
-import { LocaleContext, ruRU } from '../../locale'
-import { Calendar } from './Calendar'
-import { formatFullDate } from './calendarIntl'
+import { LocaleContext, ruRU } from '../../../locale'
+import { Calendar } from '../Calendar'
+import { formatFullDate } from '../calendarIntl'
 
 describe('Calendar', () => {
   it('navigates from November to December and selects the 15th', async () => {

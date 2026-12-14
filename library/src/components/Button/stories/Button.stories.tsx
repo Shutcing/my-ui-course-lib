@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { fn } from 'storybook/test'
-import { CalendarIcon } from '../../icons'
-import { ThemeContext } from '../../theme'
-import { Button } from './Button'
-import type { ButtonSize, ButtonState, ButtonVariant } from './ButtonProps'
+import { CalendarIcon } from '../../../icons'
+import { ThemeContext } from '../../../theme'
+import { Button } from '../Button'
+import type { ButtonSize, ButtonState, ButtonVariant } from '../ButtonProps'
 import './Button.stories.css'
 
 const VARIANTS: ButtonVariant[] = ['fill', 'outline', 'text']

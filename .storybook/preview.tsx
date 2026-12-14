@@ -4,6 +4,7 @@ import { LocaleContext, arEG, enUS, ruRU } from '../library/src/locale'
 import type { Locale } from '../library/src/locale'
 import { ThemeProvider } from '../library/src/theme'
 import type { ThemeMode } from '../library/src/theme'
+import { StoryStage } from './StoryStage'
 import './preview.css'
 
 const LOCALES: Record<string, Locale> = {
@@ -14,7 +15,7 @@ const LOCALES: Record<string, Locale> = {
 
 const preview: Preview = {
   parameters: {
-    layout: 'fullscreen',
+    layout: 'centered',
     controls: {
       matchers: {
         color: /(background|color)$/i,
@@ -62,9 +63,9 @@ const preview: Preview = {
       return (
         <ThemeProvider theme={themeMode}>
           <LocaleContext value={activeLocale}>
-            <div className="storybookStage" dir={activeLocale.dir}>
+            <StoryStage theme={themeMode} direction={activeLocale.dir}>
               <Story />
-            </div>
+            </StoryStage>
           </LocaleContext>
         </ThemeProvider>
       )

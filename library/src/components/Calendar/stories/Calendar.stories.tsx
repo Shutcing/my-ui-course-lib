@@ -1,11 +1,11 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { fn } from 'storybook/test'
-import { useLocale } from '../../locale'
-import { Calendar } from './Calendar'
-import type { CalendarProps } from './Calendar.types'
-import { addDays, getToday } from './calendarDate'
-import { formatFullDate } from './calendarIntl'
+import { useLocale } from '../../../locale'
+import { Calendar } from '../Calendar'
+import type { CalendarProps } from '../Calendar.types'
+import { addDays, getToday } from '../calendarDate'
+import { formatFullDate } from '../calendarIntl'
 import './Calendar.stories.css'
 
 const TODAY = getToday()
@@ -53,10 +53,13 @@ function InteractiveCalendarPreview({
   const normalizedMinimumDate = normalizeControlDate(minDate) ?? undefined
   const normalizedMaximumDate = normalizeControlDate(maxDate) ?? undefined
   const [selectedDate, setSelectedDate] = useState<Date | null>(normalizedInitialValue)
+  const initialValueKey = normalizedInitialValue ? normalizedInitialValue.getTime() : null
+  const [lastValueKey, setLastValueKey] = useState(initialValueKey)
 
-  useEffect(() => {
-    setSelectedDate(normalizeControlDate(value))
-  }, [value])
+  if (lastValueKey !== initialValueKey) {
+    setLastValueKey(initialValueKey)
+    setSelectedDate(normalizedInitialValue)
+  }
 
   function handleDateChange(nextDate: Date) {
     setSelectedDate(nextDate)

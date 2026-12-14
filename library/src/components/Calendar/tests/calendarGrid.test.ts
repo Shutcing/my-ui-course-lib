@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { buildMonthGrid } from './calendarGrid'
+import { buildMonthGrid } from '../calendarGrid'
 
 function extractDayNumbers(weeks: (Date | null)[][]): (number | null)[][] {
   return weeks.map((week) => week.map((date) => (date ? date.getDate() : null)))

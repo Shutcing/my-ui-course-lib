@@ -23,9 +23,9 @@ npm test
 
 Запускает Vitest один раз (`vitest run`). Тесты лежат рядом с кодом:
 
-- `library/src/components/Calendar/calendarGrid.test.ts` — юнит-тесты сетки месяца
-- `library/src/components/Button/Button.test.tsx` — клик по кнопке и disabled
-- `library/src/components/Calendar/Calendar.test.tsx` — переход с ноября на декабрь и выбор 15-го числа
+- `library/src/components/Calendar/tests/calendarGrid.test.ts` — юнит-тесты сетки месяца
+- `library/src/components/Button/tests/Button.test.tsx` — клик по кнопке и disabled
+- `library/src/components/Calendar/tests/Calendar.test.tsx` — переход с ноября на декабрь и выбор 15-го числа
 
 ## Storybook
 
@@ -87,7 +87,11 @@ npm run lint
 ```text
 library/src/
   components/Button/
+    stories/
+    tests/
   components/Calendar/
+    stories/
+    tests/
   icons/
   theme/
   locale.ts
@@ -96,6 +100,7 @@ library/src/
   main.ts
   preview.tsx
   preview.css
+  StoryStage.tsx
 ```
 
 Публичный API библиотеки экспортируется из `library/src/index.ts`: `Button`, `Calendar`, `ThemeProvider`, `ThemeContext`, локали `ruRU`, `enUS`, `arEG`, `LocaleContext`, `useLocale` и типы.
